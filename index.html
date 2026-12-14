@@ -34,6 +34,10 @@ header .wrap{display:flex;align-items:center;gap:12px;height:92px}
 .logo img{height:74px;width:auto;transition:transform .3s}
 .logo:hover img{transform:scale(1.04)}
 .sp{flex:1}
+.lang{display:inline-flex;border:2px solid var(--blue);border-radius:22px;padding:3px;margin-right:6px;flex:none}
+.lang button{min-width:40px;min-height:34px;padding:0 10px;border:0;border-radius:18px;background:transparent;color:#1d2130;font:600 14px Lato,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
 .top{display:flex;gap:24px;margin-right:12px}
 .top a{color:#1d2130;text-decoration:none;font:500 16px Oswald,sans-serif;text-transform:uppercase;padding:8px 0;border-bottom:2px solid transparent}
 .top a:hover,.top a:focus-visible,.top a.on{border-color:var(--red);outline:none}
@@ -44,7 +48,7 @@ header .wrap{display:flex;align-items:center;gap:12px;height:92px}
 .burger span{display:block;width:24px;height:2px;background:#1d2130}
 .burger:focus-visible,.give:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 @media(max-width:960px){.top{display:none}}
-@media(max-width:480px){header .wrap{height:76px}.give{height:76px}.logo img{height:58px}.give{padding:0 14px;font-size:15px}}
+@media(max-width:480px){.lang button{min-width:34px;padding:0 6px;font-size:13px}.lang{margin-right:2px}header .wrap{height:76px;gap:6px}.give{height:76px}.logo img{height:58px}.give{padding:0 14px;font-size:15px}}
 
 /* menu lateral */
 .drawer{position:fixed;inset:0;z-index:40;visibility:hidden}
@@ -394,6 +398,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
     <nav class="top" aria-label="Principal">
       <a href="#quem-somos">Quem somos</a><a href="#projectos">Projectos</a><a href="#destaques" data-v="destaques">Destaques</a><a href="#contactos">Contactos</a>
     </nav>
+    <div class="lang" role="group" aria-label="Língua / Language"><button type="button" data-l="pt" aria-pressed="true" lang="pt">PT</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button></div>
     <a class="give" href="#doar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.6.1.2.4.2.5 0 .7-1.4 2.2-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>Doar</a>
     <button class="burger" type="button" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
   </div>
@@ -458,8 +463,6 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
   <div class="wrap read">
     <h2>Quem somos</h2>
     <p class="lead">A Luarte é uma Associação Juvenil, moçambicana, sem fins lucrativos, que se dedica à mobilização social das comunidades através das artes e metodologias participativas, que incluem o áudio e o vídeo.</p>
-    <p>Fundada em Maio de 2001, foi publicada no Boletim da República a 9 de Abril de 2009 (III Série, Número 14).</p>
-    <p>A Associação Luarte tem sempre privilegiado o intercâmbio com companhias e directores moçambicanos e estrangeiros, como são os casos do Mutumbela Gogo, M’beu, Agerre Teatroa (Espanha), Monse Duane (Cuba), Teatro Grips de Berlim (Alemanha), entre outros, recolhendo críticas positivas e sucesso de público.</p>
     <div class="facts" id="facts">
       <div class="fact" tabindex="0" style="--c:#e5332a"><b data-n="2001">2001</b><span>Fundada em Maio</span><p class="more">25 anos a levar o teatro e as artes às comunidades moçambicanas, com os jovens no centro da cena.</p></div>
       <div class="fact" tabindex="0" style="--c:#123d9c"><b data-n="2009">2009</b><span>Publicada no Boletim da República</span><p class="more">Reconhecida oficialmente a 9 de Abril de 2009, III Série, Número 14: uma associação com nome, estatuto e voz.</p></div>
@@ -471,10 +474,10 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
 <section class="meth" id="metodologias">
   <div class="wrap read">
     <h2>Principais metodologias</h2>
-    <p>A Associação Luarte é uma organização juvenil moçambicana que tem por objectivo desenvolver acções que visam a difusão de metodologias participativas para o desenvolvimento, usando as artes cénicas e performativas e as linguagens audiovisuais para a intervenção em assuntos de interesse de adolescentes e jovens.</p>
     <ul class="list" id="metodos"></ul>
     <details class="more">
       <summary>Ver mais</summary>
+      <p>A Associação Luarte é uma organização juvenil moçambicana que tem por objectivo desenvolver acções que visam a difusão de metodologias participativas para o desenvolvimento, usando as artes cénicas e performativas e as linguagens audiovisuais para a intervenção em assuntos de interesse de adolescentes e jovens.</p>
       <p>Desde a sua fundação, a associação Luarte tem levado às comunidades actividades socioculturais e educativas, incentivando a reflexão crítica nos adolescentes e jovens para a sua participação na vida colectiva.</p>
     </details>
   </div>
@@ -495,7 +498,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
       </div>
       <div class="step" style="--c:#4a7bd8">
         <div class="circ" tabindex="0"><span class="ring"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.7-8 10.6-8 10.6z"/></svg><h3>Valores</h3></div>
-        <div class="txt"><span class="pill">03 · Valores</span><p>Guiamo-nos pela <b>participação</b>, pela <b>ética e transparência</b>, pela <b>proactividade</b>, pela <b>sustentabilidade</b>, pelo <b>cometimento</b> e pela <b>inovação</b>.</p></div>
+        <div class="txt"><span class="pill">03 · Valores</span><p data-en="We are guided by &lt;b&gt;participation&lt;/b&gt;, &lt;b&gt;ethics and transparency&lt;/b&gt;, &lt;b&gt;proactivity&lt;/b&gt;, &lt;b&gt;sustainability&lt;/b&gt;, &lt;b&gt;commitment&lt;/b&gt; and &lt;b&gt;innovation&lt;/b&gt;.">Guiamo-nos pela <b>participação</b>, pela <b>ética e transparência</b>, pela <b>proactividade</b>, pela <b>sustentabilidade</b>, pelo <b>cometimento</b> e pela <b>inovação</b>.</p></div>
       </div>
       <div class="band" aria-hidden="true">
         <svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path id="wave" d="M0,60 C100,60 110,38 200,38 C320,38 470,82 600,82 C730,82 880,38 1000,38 C1090,38 1100,60 1200,60"/></svg>
@@ -521,21 +524,6 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
   </div>
 </section>
 
-<section class="wide" aria-label="Em cena">
-  <div class="wrap">
-    <figure>
-      <img src="pecas/mulheres.jpg" alt="Cinco actrizes em cena, com lenços e capulanas, num palco escuro" loading="lazy">
-      <figcaption>Actrizes em cena num espectáculo da Luarte.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="partners" id="parceiros">
-  <div class="wrap">
-    <h2>Parceiros</h2>
-    <img src="pecas/parceiros.png" alt="Logótipos dos parceiros: Oikos, Fundação Calouste Gulbenkian, D4D, PNUD, ONU Mulheres, Klick, Oxfam, Teatro Avenida, União Europeia, Utopia e outros" loading="lazy">
-  </div>
-</section>
 <section class="apoio" id="doar">
   <div class="wrap">
     <div class="ap">
@@ -558,7 +546,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
         <label class="valor" for="apValor"><span>MT</span><input id="apValor" inputmode="numeric" autocomplete="off" value="2 500" aria-label="Outro valor, em meticais"><span>MZN</span></label>
         <label class="chk"><input type="checkbox" id="apDed"> Dedicar este apoio a alguém</label>
         <label id="apDedBox" hidden>Em nome de<input id="apDedNome" autocomplete="off"></label>
-        <label>Destinar a<select id="apDest"><option>Onde for mais necessário</option><option>A Minha Casa</option><option>CidARTE-DRR (cheias e resiliência)</option><option>Teatro e formação de jovens</option><option>Produção de peças de teatro</option></select></label>
+        <label>Destinar a<select id="apDest"><option value="Onde for mais necessário">Onde for mais necessário</option><option value="A Minha Casa">A Minha Casa</option><option value="CidARTE-DRR (cheias e resiliência)">CidARTE-DRR (cheias e resiliência)</option><option value="Teatro e formação de jovens">Teatro e formação de jovens</option><option value="Produção de peças de teatro">Produção de peças de teatro</option></select></label>
         <div class="two">
           <label>Nome<input id="apNome" autocomplete="name" required></label>
           <label>Email<input id="apEmail" type="email" autocomplete="email" required></label>
@@ -576,6 +564,13 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
         </div>
       </form>
     </div>
+  </div>
+</section>
+
+<section class="partners" id="parceiros">
+  <div class="wrap">
+    <h2>Parceiros</h2>
+    <img src="pecas/parceiros.png" alt="Logótipos dos parceiros: Oikos, Fundação Calouste Gulbenkian, D4D, PNUD, ONU Mulheres, Klick, Oxfam, Teatro Avenida, União Europeia, Utopia e outros" loading="lazy">
   </div>
 </section>
 </main>
@@ -618,25 +613,6 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
   <button class="ln" type="button" id="lbN" aria-label="Foto seguinte">&#8250;</button>
   <p class="lc" id="lbC"></p>
 </div>
-
-<section id="escreva">
-  <div class="wrap read">
-    <h2>Escreva-nos</h2>
-    <p>Quer apoiar, propor uma parceria ou saber mais sobre um projecto? Preencha e envie pelo seu email.</p>
-    <form id="form" novalidate>
-      <label>Nome<input id="fNome" name="nome" autocomplete="name" required></label>
-      <label>Email<input id="fEmail" name="email" type="email" autocomplete="email" required></label>
-      <label class="full">Mensagem<textarea id="fMsg" name="mensagem" required></textarea></label>
-      <button class="send" type="submit">Preparar mensagem</button>
-      <div id="out" role="status">
-        <strong>Mensagem pronta.</strong> Envie para luart08@gmail.com:
-        <pre id="outTxt"></pre>
-        <a id="outMail" href="#">Abrir no email</a> · <button class="copy" style="border-color:var(--blue);color:inherit" type="button" id="outCopy">Copiar texto</button>
-      </div>
-      <p class="note full">A mensagem não é enviada pelo site: abre no seu programa de email, ou copie e envie para luart08@gmail.com.</p>
-    </form>
-  </div>
-</section>
 
 <section class="contact" id="contactos">
   <div class="wrap">
@@ -701,6 +677,275 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
 ]
 </script>
 
+<!-- TRADUÇÃO PARA INGLÊS: cada linha liga o texto em português ao texto em inglês.
+     Para traduzir um texto novo, acrescente "texto em português": "text in English". -->
+<script type="application/json" id="i18nEn">{
+"Luarte, início": "Luarte, home",
+"Luarte, Cidadania e Transformação Social": "Luarte, Citizenship and Social Transformation",
+"Principal": "Main",
+"Quem somos": "About us",
+"Projectos": "Projects",
+"Destaques": "Highlights",
+"Contactos": "Contact",
+"Doar": "Donate",
+"Abrir menu": "Open menu",
+"Falar com a Luarte no WhatsApp, +258 87 09 05 015": "Chat with Luarte on WhatsApp, +258 87 09 05 015",
+"Fechar menu": "Close menu",
+"Metodologias": "Methods",
+"Missão, visão e valores": "Mission, vision and values",
+"Destaques: vídeos, campanhas e acções": "Highlights: videos, campaigns and actions",
+"Parceiros": "Partners",
+"Facebook da Luarte": "Luarte on Facebook",
+"Instagram da Luarte": "Luarte on Instagram",
+"WhatsApp da Luarte": "Luarte on WhatsApp",
+"Associação Luarte · Cidadania e Transformação Social": "Luarte Association · Citizenship and Social Transformation",
+"Próximo evento": "Upcoming event",
+"Ver destaques": "See highlights",
+"Projectos da Luarte": "Luarte projects",
+"Sessão do projecto A Minha Casa numa comunidade, com a faixa do projecto e moradores a ouvir": "A Minha Casa session in a community, with the project banner and residents listening",
+"Projecto em destaque": "Featured project",
+"Teatro, radionovela e campanhas porta a porta pelo direito a uma habitação digna e segura, na Cidade e na Província de Maputo.": "Theatre, radio drama and door-to-door campaigns for the right to decent, safe housing in Maputo City and Maputo Province.",
+"Jovens da Luarte numa actividade de teatro comunitário debaixo de uma árvore, com a comunidade a assistir": "Young Luarte members performing community theatre under a tree, with the community watching",
+"Arte, cidadania e transformação social": "Art, citizenship and social transformation",
+"Teatro que transforma": "Theatre that transforms",
+"Desde 2001, a Luarte usa o teatro, a rádio e o vídeo para pôr os jovens no centro da mudança nas comunidades.": "Since 2001, Luarte has used theatre, radio and video to put young people at the heart of change in their communities.",
+"Sessão comunitária ao ar livre com dezenas de mulheres e técnicos de coletes, no âmbito do projecto CidARTE-DRR": "Open-air community session with dozens of women and staff in vests, part of the CidARTE-DRR project",
+"Com a OIM": "With IOM",
+"Artes e acção comunitária para preparar as famílias contra as inundações, na Cidade e na Província de Maputo.": "Arts and community action to prepare families for floods in Maputo City and Maputo Province.",
+"Cena da peça Politiquices de Pequeno Vulto: três actores sentados num banco e uma actriz de vestido cor de laranja": "Scene from Politiquices de Pequeno Vulto: three actors on a bench and an actress in an orange dress",
+"Em palco": "On stage",
+"Uma comédia sobre as pequenas concessões do quotidiano e os grandes custos que elas podem esconder.": "A comedy about the small compromises of everyday life and the high costs they can hide.",
+"Orador apresenta o projecto A Minha Casa numa sala cheia, no Camões, Centro Cultural Português": "A speaker presents the A Minha Casa project to a full room at Camões, Portuguese Cultural Centre",
+"Parceria": "Partnership",
+"Luarte e Oikos": "Luarte and Oikos",
+"Juntos pela habitação digna: sessão pública do projecto A Minha Casa, em Junho de 2025, em Maputo.": "Together for decent housing: public session of the A Minha Casa project, June 2025, Maputo.",
+"Cartaz da peça Niketche do grupo de teatro Luarte: cinco mulheres com capulanas e lenços coloridos, de braços cruzados": "Poster for Niketche by the Luarte theatre group: five women in capulanas and colourful headscarves, arms crossed",
+"Teatro": "Theatre",
+"A peça adaptada do romance de Paulina Chiziane, sobre a condição da mulher e a diversidade cultural de Moçambique.": "The play adapted from Paulina Chiziane's novel, on the condition of women and the cultural diversity of Mozambique.",
+"Anterior": "Previous",
+"Seguinte": "Next",
+"A Luarte é uma Associação Juvenil, moçambicana, sem fins lucrativos, que se dedica à mobilização social das comunidades através das artes e metodologias participativas, que incluem o áudio e o vídeo.": "Luarte is a Mozambican, non-profit youth association dedicated to mobilising communities through the arts and participatory methods, including audio and video.",
+"Fundada em Maio": "Founded in May",
+"25 anos a levar o teatro e as artes às comunidades moçambicanas, com os jovens no centro da cena.": "25 years bringing theatre and the arts to Mozambican communities, with young people centre stage.",
+"Publicada no Boletim da República": "Registered in the Boletim da República",
+"Reconhecida oficialmente a 9 de Abril de 2009, III Série, Número 14: uma associação com nome, estatuto e voz.": "Officially recognised on 9 April 2009, Series III, No. 14: an association with a name, a status and a voice.",
+"Projectos em todo o país": "Projects across the country",
+"Teatro, rádio, áudio e vídeo em comunidades de vários pontos de Moçambique, de Maputo a Mogovolas.": "Theatre, radio, audio and video in communities across Mozambique, from Maputo to Mogovolas.",
+"Principais metodologias": "Our main methods",
+"Intervenção através de teatro comunitário": "Community theatre interventions",
+"Teatro fórum nos bairros: o público sobe à cena, troca de lugar com uma personagem e ensaia outras saídas para os problemas da comunidade.": "Forum theatre in the neighbourhoods: the audience steps on stage, takes a character's place and rehearses other ways out of the community's problems.",
+"Programas radiofónicos": "Radio programmes",
+"Spots, debates e entrevistas nas rádios comunitárias. Só no projecto A Minha Casa foram 158 programas, para mais de 11 500 ouvintes.": "Spots, debates and interviews on community radio. A Minha Casa alone produced 158 programmes for more than 11,500 listeners.",
+"Rádio novelas": "Radio dramas",
+"Histórias dramatizadas em episódios, como a radionovela de cinco episódios sobre construção segura e habitação digna.": "Stories told in episodes, like the five-episode radio drama on safe building and decent housing.",
+"Formação e capacitação de grupos locais de teatro e de activistas": "Training for local theatre groups and activists",
+"Cursos e oficinas para actores, encenadores e activistas, como o curso intensivo Vozes em Cena, de 10 dias.": "Courses and workshops for actors, directors and activists, such as the 10-day Vozes em Cena intensive course.",
+"Design gráfico": "Graphic design",
+"Cartazes, panfletos, murais e mapas visuais que levam a mensagem de cada projecto às ruas e aos mercados.": "Posters, leaflets, murals and visual maps that take each project's message to the streets and markets.",
+"Áudio, vídeo e cinema": "Audio, video and film",
+"Documentários, registos de campo e vídeos de sensibilização, como as filmagens de Cidades Seguras para a ONU Mulheres.": "Documentaries, field recordings and awareness videos, such as the Safe Cities filming for UN Women.",
+"Ver mais": "Read more",
+"A Associação Luarte é uma organização juvenil moçambicana que tem por objectivo desenvolver acções que visam a difusão de metodologias participativas para o desenvolvimento, usando as artes cénicas e performativas e as linguagens audiovisuais para a intervenção em assuntos de interesse de adolescentes e jovens.": "The Luarte Association is a Mozambican youth organisation that spreads participatory methods for development, using the performing arts and audiovisual languages to address issues that matter to adolescents and young people.",
+"Desde a sua fundação, a associação Luarte tem levado às comunidades actividades socioculturais e educativas, incentivando a reflexão crítica nos adolescentes e jovens para a sua participação na vida colectiva.": "Since it was founded, Luarte has brought socio-cultural and educational activities to communities, encouraging adolescents and young people to think critically and take part in community life.",
+"Passe o rato ou toque em cada círculo para ler.": "Hover over or tap each circle to read.",
+"Missão": "Mission",
+"01 · Missão": "01 · Mission",
+"Impulsionar, através das artes e da cultura, reflexões críticas que induzam a mudanças estruturais, numa perspectiva em que os jovens sejam protagonistas e tenham acesso aos espaços de participação e ao exercício pleno dos seus direitos.": "To use the arts and culture to spark critical reflection that leads to structural change, with young people as protagonists who have access to spaces for participation and fully exercise their rights.",
+"Visão": "Vision",
+"02 · Visão": "02 · Vision",
+"Ter uma juventude participativa, interventiva e conhecedora dos seus direitos e deveres, comprometida com a melhoria da qualidade de vida da sociedade moçambicana.": "A youth that is engaged, active and aware of its rights and duties, committed to improving the quality of life of Mozambican society.",
+"Valores": "Values",
+"03 · Valores": "03 · Values",
+"Os nossos projectos": "Our projects",
+"Novo": "New",
+"Parceria Luarte e Oikos": "Luarte and Oikos partnership",
+"Pro Azul, lago Niassa": "Pro Azul, Lake Niassa",
+"Fotos em breve": "Photos coming soon",
+"Peça Niketche": "Niketche (play)",
+"Gravações de documentário": "Documentary filming",
+"Batucada feminista": "Feminist batucada",
+"Consórcio contra a violência": "Consortium against violence",
+"Projecto Okapelela": "Okapelela Project",
+"Em destaque": "Highlights",
+"Ver todos os destaques ›": "See all highlights ›",
+"Campanha": "Campaign",
+"Outubro de 2024 a Outubro de 2026": "October 2024 to October 2026",
+"Cidade e Província de Maputo": "Maputo City and Province",
+"Teatro nos bairros, radionovela e campanhas porta a porta pelo direito a uma habitação digna e segura, com a Oikos e o fundo A Minha Casa.": "Neighbourhood theatre, a radio drama and door-to-door campaigns for the right to decent, safe housing, with Oikos and the A Minha Casa fund.",
+"peças de teatro": "theatre performances",
+"distritos e comunidades": "districts and communities",
+"participantes no teatro": "theatre participants",
+"programas de rádio": "radio programmes",
+"Ver o projecto": "See the project",
+"Vídeo": "Video",
+"Excerto da peça com texto e direcção de Félix Mambucho: Luís, entre a integridade e a sobrevivência.": "An excerpt from the play written and directed by Félix Mambucho: Luís, torn between integrity and survival.",
+"Ver projecto ›": "See project ›",
+"Ver vídeo ›": "Watch video ›",
+"Saber mais ›": "Learn more ›",
+"CidARTE-DRR: preparar as famílias contra as cheias": "CidARTE-DRR: preparing families for floods",
+"Acção social": "Social action",
+"Teatro fórum, sinalização de rotas de evacuação e rádio comunitária, com a OIM e a Light for Africa.": "Forum theatre, signposted evacuation routes and community radio, with IOM and Light for Africa.",
+"Sessão pública A Minha Casa no Camões": "A Minha Casa public session at Camões",
+"Camões, Centro Cultural Português, Maputo": "Camões, Portuguese Cultural Centre, Maputo",
+"Apresentação e debate do projecto A Minha Casa, com a Oikos e os parceiros.": "Presentation and debate on the A Minha Casa project, with Oikos and partners.",
+"Retrato de uma jovem actriz com o rosto pintado com padrões brancos, sobre fundo azul": "Portrait of a young actress with white patterns painted on her face, against a blue background",
+"Apoie a arte que transforma": "Support art that transforms",
+"Há mais de vinte anos que a Luarte leva o teatro, a rádio e o vídeo às comunidades, para que os jovens falem, pensem e decidam sobre a sua própria vida.": "For more than twenty years Luarte has taken theatre, radio and video to communities, so that young people can speak, think and decide about their own lives.",
+"O seu apoio paga ensaios, deslocações aos bairros, programas de rádio e a formação de novos actores e activistas.": "Your support pays for rehearsals, trips to the neighbourhoods, radio programmes and training for new actors and activists.",
+"Com a sua ajuda, mais comunidades vêem os seus problemas em cena e ensaiam, juntas, as soluções.": "With your help, more communities see their problems on stage and rehearse the solutions together.",
+"Frequência do apoio": "How often",
+"Uma vez": "One-off",
+"Mensal": "Monthly",
+"Valor": "Amount",
+"Outro valor, em meticais": "Another amount, in meticais",
+"Dedicar este apoio a alguém": "Dedicate this gift to someone",
+"Em nome de": "In the name of",
+"Destinar a": "Direct my gift to",
+"Onde for mais necessário": "Where it is needed most",
+"CidARTE-DRR (cheias e resiliência)": "CidARTE-DRR (floods and resilience)",
+"Teatro e formação de jovens": "Theatre and youth training",
+"Produção de peças de teatro": "Producing theatre plays",
+"Nome": "Name",
+"Telefone (opcional)": "Phone (optional)",
+"O site não recebe pagamentos. O pedido segue por email para luart08@gmail.com e a Luarte responde com os passos seguintes.": "This site does not take payments. Your request goes by email to luart08@gmail.com and Luarte will reply with the next steps.",
+"Obrigado!": "Thank you!",
+"Enviar por email": "Send by email",
+"Copiar mensagem": "Copy message",
+"Pode também transferir directamente:": "You can also transfer directly:",
+"Conta Standard Bank": "Standard Bank account",
+"Copiar": "Copy",
+"Conta BCI": "BCI account",
+"Logótipos dos parceiros: Oikos, Fundação Calouste Gulbenkian, D4D, PNUD, ONU Mulheres, Klick, Oxfam, Teatro Avenida, União Europeia, Utopia e outros": "Partner logos: Oikos, Calouste Gulbenkian Foundation, D4D, UNDP, UN Women, Klick, Oxfam, Teatro Avenida, European Union, Utopia and others",
+"Início": "Home",
+"› Destaques": "› Highlights",
+"Vídeos, campanhas e acções sociais da Luarte. Os próximos eventos aparecem primeiro.": "Luarte's videos, campaigns and social actions. Upcoming events come first.",
+"Outros projectos": "Other projects",
+"Fotografias": "Photos",
+"Fechar": "Close",
+"Foto anterior": "Previous photo",
+"Foto seguinte": "Next photo",
+"Endereço": "Address",
+"Ver no mapa": "See on the map",
+"Telefone e email": "Phone and email",
+"Siga-nos": "Follow us",
+"Acompanhe as nossas actividades nas redes sociais.": "Follow our activities on social media.",
+"Doações": "Donations",
+"Onde estamos": "Where we are",
+"Mapa do centro de Maputo, bairro Sommerschield, com a Rua Kamba Simango ao centro": "Map of central Maputo, Sommerschield neighbourhood, with Rua Kamba Simango in the centre",
+"Associação Luarte": "Luarte Association",
+"Como chegar": "Get directions",
+"© Associação Luarte · Mapa © colaboradores do OpenStreetMap": "© Luarte Association · Map © OpenStreetMap contributors",
+"Todos": "All",
+"Vídeos": "Videos",
+"Campanhas": "Campaigns",
+"Acções sociais": "Social actions",
+"Curso intensivo de encenação com enfoque em narrativas locais e estudos de género. Inscrições até 5 de Junho, início a 20 de Junho.": "Intensive directing course focused on local narratives and gender studies. Applications until 5 June, starting on 20 June.",
+"Nampula, distrito de Mogovolas": "Nampula, Mogovolas district",
+"Sessões de sensibilização comunitária e actividades culturais, com a Luarte como parceira de comunicação.": "Community awareness sessions and cultural activities, with Luarte as communication partner.",
+"Exercício de debate com líderes comunitários, anciãos, homens, mulheres, jovens e adolescentes sobre um assunto que preocupa a comunidade.": "A debate with community leaders, elders, men, women, young people and adolescents about an issue that worries the community.",
+"Filmagens do documentário Cidades Seguras": "Filming the Safe Cities documentary",
+"Bairro de Maxaquene, Maputo": "Maxaquene neighbourhood, Maputo",
+"Gravações para a ONU Mulheres na Associação Horizonte Azul (ASCHA).": "Filming for UN Women at the Horizonte Azul Association (ASCHA).",
+"Ainda não há destaques. Os próximos aparecem aqui assim que forem publicados.": "No highlights yet. New ones will appear here as soon as they are published.",
+"Ainda não há vídeos publicados. Os próximos aparecem aqui assim que forem publicados.": "No videos yet. New ones will appear here as soon as they are published.",
+"Ainda não há campanhas publicadas. Os próximos aparecem aqui assim que forem publicados.": "No campaigns yet. New ones will appear here as soon as they are published.",
+"Ainda não há acções sociais publicadas. Os próximos aparecem aqui assim que forem publicados.": "No social actions yet. New ones will appear here as soon as they are published.",
+"A Minha Casa é uma aliança público-privada que amplia os mecanismos de financiamento para que famílias de baixa renda tenham acesso a uma habitação digna e segura, e que cria oportunidades de emprego no sector da construção.": "A Minha Casa is a public-private alliance that widens access to financing so that low-income families can have decent, safe housing, while creating jobs in the construction sector.",
+"Entre Outubro de 2024 e Outubro de 2026, a Luarte levou o projecto às comunidades da Província de Maputo (Bela Vista, Marracuene e Município da Matola) e da Cidade de Maputo (KaMavota, KaMubukwane e KaTembe), com acções de informação, sensibilização e mobilização comunitária.": "Between October 2024 and October 2026, Luarte took the project to communities in Maputo Province (Bela Vista, Marracuene and Matola Municipality) and Maputo City (KaMavota, KaMubukwane and KaTembe) through information, awareness and community mobilisation activities.",
+"Seis actores da companhia de teatro Luarte levaram peças aos bairros, onde o público se torna espect-actor: sobe à cena, troca de lugar com uma personagem e ensaia outras escolhas. As peças falam de construções resilientes, de zonas seguras para construir, de materiais adequados e dos riscos de ciclones, cheias e ventos fortes.": "Six actors from the Luarte theatre company took plays to the neighbourhoods, where the audience become spect-actors: they step on stage, take a character's place and try out other choices. The plays deal with resilient construction, safe places to build, suitable materials and the risks of cyclones, floods and strong winds.",
+"A Luarte produziu ainda uma radionovela em português, com cinco episódios, transmitida pelas rádios comunitárias, e fez campanhas porta a porta em mercados, empresas, transportes públicos e no comboio, com panfletos sobre o fundo A Minha Casa, os critérios de acesso e as condições do crédito.": "Luarte also produced a five-episode radio drama in Portuguese, broadcast on community radio, and ran door-to-door campaigns in markets, companies, public transport and on the train, with leaflets on the A Minha Casa fund, its eligibility criteria and loan conditions.",
+"Resultados": "Results",
+"debates e entrevistas na rádio": "radio debates and interviews",
+"ouvintes": "listeners",
+"Período": "Period",
+"Local": "Location",
+"Província de Maputo (Bela Vista, Marracuene, Matola) e Cidade de Maputo (KaMavota, KaMubukwane, KaTembe)": "Maputo Province (Bela Vista, Marracuene, Matola) and Maputo City (KaMavota, KaMubukwane, KaTembe)",
+"Parceiro": "Partner",
+"Crédito à habitação": "Housing credit",
+"Fundo A Minha Casa, Microbanco Confiança": "A Minha Casa fund, Microbanco Confiança",
+"Papel da Luarte": "Luarte's role",
+"Informação, sensibilização e mobilização comunitária": "Information, awareness and community mobilisation",
+"Este projecto está nos": "This project is in the",
+"destaques": "highlights",
+"Apoiar a Luarte": "Support Luarte",
+"‹ Projecto anterior": "‹ Previous project",
+"Projecto seguinte ›": "Next project ›",
+"CidARTE-DRR: artes criativas e acção comunitária para a preparação contra inundações urbanas e a resiliência climática.": "CidARTE-DRR: creative arts and community action for urban flood preparedness and climate resilience.",
+"As cheias ao longo das bacias dos rios Umbeluzi, Incomáti e Limpopo isolam comunidades, destroem culturas e põem em risco milhares de famílias. O projecto junta as artes participativas da Luarte e da Light for Africa ao trabalho dos Comités Locais de Gestão de Risco de Desastres e do INGD.": "Floods along the Umbeluzi, Incomáti and Limpopo river basins cut off communities, destroy crops and put thousands of families at risk. The project brings the participatory arts of Luarte and Light for Africa together with the work of the Local Disaster Risk Management Committees and INGD.",
+"Assenta em quatro pilares: teatro fórum nas comunidades sobre rotas de evacuação; sinalização de abrigos e rotas de fuga com placas com código QR; apoio à drenagem e à protecção de margens, com sacos de areia e pneus reciclados; e rádio comunitária, radionovelas, murais e simulações de evacuação.": "It rests on four pillars: forum theatre in communities about evacuation routes; signposting shelters and escape routes with QR-code signs; support for drainage and riverbank protection with sandbags and recycled tyres; and community radio, radio dramas, murals and evacuation drills.",
+"Pelo menos 40% de mulheres e 30% de jovens nas estruturas locais, e protocolos de evacuação acessíveis a idosos e a pessoas com deficiência.": "At least 40% women and 30% young people in local structures, and evacuation protocols that are accessible to older people and people with disabilities.",
+"Metas do projecto": "Project targets",
+"beneficiários directos": "direct beneficiaries",
+"comités de gestão de risco revitalizados": "risk management committees revitalised",
+"rotas e abrigos sinalizados": "routes and shelters signposted",
+"membros formados": "members trained",
+"Com": "With",
+"OIM, Organização Internacional para as Migrações": "IOM, International Organization for Migration",
+"Consórcio": "Consortium",
+"Associação Luarte e Light for Africa Association": "Luarte Association and Light for Africa Association",
+"20 de Novembro de 2026 a 20 de Março de 2027": "20 November 2026 to 20 March 2027",
+"Cidade de Maputo (Magoanine A e B) e Província de Maputo (Boane, Moamba, Magude, Manhiça, Marracuene)": "Maputo City (Magoanine A and B) and Maputo Province (Boane, Moamba, Magude, Manhiça, Marracuene)",
+"Em articulação com": "In coordination with",
+"INGD, conselhos municipais e administrações distritais": "INGD, municipal councils and district administrations",
+"Num país onde as palavras precisam de ser medidas e as opiniões cuidadosamente embaladas, Luís vê o seu projecto de educação para jovens ser pré-seleccionado para financiamento. Há apenas uma condição: ajustar a linguagem, suavizar algumas ideias e tornar o texto mais aceitável para quem decide.": "In a country where words must be measured and opinions carefully wrapped, Luís sees his education project for young people shortlisted for funding. There is just one condition: adjust the language, soften some ideas and make the text more acceptable to those who decide.",
+"À sua volta acumulam-se as urgências da vida: a renda está atrasada, o futuro é incerto e Josefina, a mulher que ama, continua a desafiá-lo a olhar para si próprio e para as escolhas que faz.": "Around him, life's pressures pile up: the rent is overdue, the future is uncertain, and Josefina, the woman he loves, keeps challenging him to look at himself and the choices he makes.",
+"Entre a integridade e a sobrevivência, entre o amor e a conveniência, entre a palavra livre e a palavra autorizada, Luís enfrenta uma pergunta simples e cruel: até onde podemos ajustar-nos sem deixarmos de ser quem somos? Com humor e ironia, a peça convida o público a pensar nas pequenas concessões do quotidiano e nos grandes custos que elas podem esconder.": "Between integrity and survival, love and convenience, free speech and approved speech, Luís faces a simple, cruel question: how far can we adjust without ceasing to be who we are? With humour and irony, the play invites the audience to think about the small compromises of everyday life and the high costs they can hide.",
+"Tipo": "Type",
+"Peça de teatro": "Theatre play",
+"Texto e direcção": "Written and directed by",
+"Assistência de direcção": "Assistant director",
+"Elenco": "Cast",
+"Nelson Mabuie, Kwanja Zawares, Ailton Simule e Tonecas Homo": "Nelson Mabuie, Kwanja Zawares, Ailton Simule and Tonecas Homo",
+"A Oikos é parceira tradicional da Luarte. Juntas desenvolvem o projecto A Minha Casa, pelo acesso a uma habitação digna e segura, e o projecto Pro Azul, no lago Niassa.": "Oikos is a long-standing partner of Luarte. Together they run the A Minha Casa project, for access to decent, safe housing, and the Pro Azul project on Lake Niassa.",
+"A 11 de Junho de 2025, o Camões, Centro Cultural Português, em Maputo, recebeu uma sessão pública do projecto A Minha Casa, com apresentações, debate e a assinatura de documentos entre os parceiros.": "On 11 June 2025, Camões, the Portuguese Cultural Centre in Maputo, hosted a public session of the A Minha Casa project, with presentations, a debate and the signing of documents between the partners.",
+"Projectos em comum": "Joint projects",
+"A Minha Casa e Pro Azul (lago Niassa)": "A Minha Casa and Pro Azul (Lake Niassa)",
+"Sessão pública": "Public session",
+"11 de Junho de 2025": "11 June 2025",
+"O projecto Pro Azul promove iniciativas locais de gestão dos recursos aquáticos de águas interiores e de meios de vida sustentáveis no lago Niassa.": "The Pro Azul project promotes local initiatives to manage inland aquatic resources and sustainable livelihoods on Lake Niassa.",
+"O objectivo é aumentar a capacidade de gestão sustentável dos recursos naturais do lago, promovendo e fortalecendo a co-gestão a nível local, levada a cabo pelos Conselhos Comunitários de Pesca (CCP).": "Its aim is to strengthen the sustainable management of the lake's natural resources by promoting local co-management led by the Community Fishing Councils (CCP).",
+"As fotografias deste projecto aparecem aqui em breve.": "Photos of this project will appear here soon.",
+"Lago Niassa": "Lake Niassa",
+"Tema": "Theme",
+"Gestão sustentável dos recursos do lago e meios de vida": "Sustainable management of the lake's resources and livelihoods",
+"“Vozes em Cena: curso intensivo de encenação com enfoque em narrativas locais e estudos de género” representa uma iniciativa diversificada.": "“Vozes em Cena: an intensive directing course focused on local narratives and gender studies” is a diverse initiative.",
+"Trata-se não apenas de um curso intensivo de encenação, mas de uma jornada facilitada por muitas mãos, cada uma contribuindo com as suas experiências artísticas e vivências plurais. O objectivo central é capacitar tanto mulheres quanto homens do teatro a desafiarem estereótipos de género, criando produções teatrais que estejam enraizadas na autenticidade das ricas narrativas moçambicanas.": "It is not only an intensive directing course but a journey guided by many hands, each bringing its own artistic experience and diverse life stories. Its central aim is to equip both women and men in theatre to challenge gender stereotypes, creating productions rooted in the authenticity of Mozambique's rich narratives.",
+"Data de início": "Start date",
+"20 de Junho": "20 June",
+"Duração": "Duration",
+"10 dias": "10 days",
+"Financiamento": "Funding",
+"Fundação Calouste Gulbenkian": "Calouste Gulbenkian Foundation",
+"“Niketche” traz à tona questões profundas sobre as condições das mulheres na sociedade africana. A peça revela a história de Rami, uma mulher casada que, ao descobrir a traição do seu cônjuge, se depara não apenas com uma, mas com várias amantes, cada uma proveniente de diferentes lugares do país.": "“Niketche” raises deep questions about the condition of women in African society. The play tells the story of Rami, a married woman who discovers her husband's betrayal and finds not one but several lovers, each from a different part of the country.",
+"Ao retratar a história de Rami, “Niketche” traz para o centro das atenções os diferentes costumes e a pluralidade cultural das regiões que compõem Moçambique. O marido de Rami, Tony, representa uma tradição que, ao longo da narrativa, abre caminho para discussões sobre valores e tradições que remetem à cultura do país.": "Through Rami's story, “Niketche” puts the spotlight on the different customs and cultural diversity of Mozambique's regions. Rami's husband, Tony, embodies a tradition that, as the story unfolds, opens up discussion of the values and traditions of the country's culture.",
+"Em suma, “Niketche” permite explorar diversos aspectos simultaneamente: desde as tradições culturais de várias províncias de Moçambique, incluindo os ritos de iniciação das mulheres do norte do país, até à reflexão sobre a diversidade ética e questões transversais à sociedade, como as relações de género, equidade e poder entre os sexos, a infidelidade e as redes sexuais.": "In short, “Niketche” explores many things at once: from the cultural traditions of several Mozambican provinces, including the initiation rites of women in the north, to reflection on ethical diversity and issues that cut across society, such as gender relations, equity and power between the sexes, infidelity and sexual networks.",
+"Apresenta": "Presented by",
+"Grupo de Teatro Luarte": "Luarte Theatre Group",
+"Obra": "Based on",
+"Romance de Paulina Chiziane": "Novel by Paulina Chiziane",
+"Encenação": "Directed by",
+"Direcção artística": "Artistic direction",
+"Exibições": "Performances",
+"5, no Centro Cultural Franco-Moçambicano, Maputo (2024)": "5, at the Franco-Mozambican Cultural Centre, Maputo (2024)",
+"Apoio": "Supported by",
+"Filmagens do documentário Cidades Seguras para a ONU Mulheres.": "Filming of the Safe Cities documentary for UN Women.",
+"Local das gravações: Bairro de Maxaquene, Associação Horizonte Azul (ASCHA).": "Filming location: Maxaquene neighbourhood, Horizonte Azul Association (ASCHA).",
+"Para": "For",
+"ONU Mulheres": "UN Women",
+"Bairro de Maxaquene, Associação Horizonte Azul (ASCHA)": "Maxaquene neighbourhood, Horizonte Azul Association (ASCHA)",
+"Terra Sonâmbula: a Guerra dos 16 anos, que arrasou com os moçambicanos, discutida em palco com o grupo de teatro Luarte, que adaptou a obra do livro com o mesmo título, escrito por Mia Couto.": "Terra Sonâmbula (Sleepwalking Land): the 16-year war that devastated Mozambicans, discussed on stage by the Luarte theatre group, which adapted Mia Couto's book of the same title.",
+"Adaptação": "Adapted from",
+"Livro de Mia Couto": "Book by Mia Couto",
+"A Batucada feminista é um exercício de debate, onde são convidados todos os líderes comunitários, anciãos, homens e mulheres, jovens e adolescentes, para discutir um assunto que apoquente aquela comunidade em específico.": "The Feminist batucada is a debate exercise that brings together community leaders, elders, men and women, young people and adolescents to discuss an issue that troubles that particular community.",
+"Debate comunitário": "Community debate",
+"O Consórcio contra a violência realizou, na Província de Nampula, distrito de Mogovolas, sessões de sensibilização comunitária e actividades culturais, tendo a Luarte como parceira de comunicação.": "The Consortium against violence held community awareness sessions and cultural activities in Mogovolas district, Nampula Province, with Luarte as its communication partner.",
+"Província de Nampula, distrito de Mogovolas": "Mogovolas district, Nampula Province",
+"Parceira de comunicação": "Communication partner",
+"Oficina de montagem e aprendizagem de teatro, no âmbito do projecto Okapelela, sobre a conservação do meio ambiente e de espécies raras no meio aquático. Ilha de Moçambique.": "A theatre-making and learning workshop, part of the Okapelela project, on protecting the environment and rare aquatic species. Island of Mozambique.",
+"Ilha de Moçambique": "Island of Mozambique",
+"Conservação do meio ambiente e de espécies raras do meio aquático": "Protecting the environment and rare aquatic species"
+}</script>
+
 <script>
 {
 const metodos=[
@@ -758,8 +1003,14 @@ const tipo1={video:"Vídeo",campanha:"Campanha",accao:"Acção social"};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const hoje=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+let lang='pt';try{if(localStorage.getItem('luarte-lang')==='en')lang='en'}catch{}
+let EN={};try{EN=JSON.parse(document.getElementById('i18nEn').textContent)}catch{}
+const PT={};for(const k in EN)PT[EN[k]]=k;
+const tr=s=>lang==='en'&&EN[s]||s;
+const L=(pt,en)=>lang==='en'?en:pt;
+const monthsEn=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const meses=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-const dataTxt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?`${+m[3]} de ${meses[m[2]-1]} de ${m[1]}`:''};
+const dataTxt=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return !m?'':lang==='en'?`${+m[3]} ${monthsEn[m[2]-1]} ${m[1]}`:`${+m[3]} de ${meses[m[2]-1]} de ${m[1]}`};
 
 let destaques=[];
 try{destaques=JSON.parse($('dadosDestaques').textContent)}catch{destaques=[]}
@@ -820,7 +1071,7 @@ document.querySelectorAll('.step').forEach(st=>{
 (function(){
   const box=$('slides'),sl=[...box.querySelectorAll('.slide')],dots=$('dots');
   let i=0,timer=null;
-  sl.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(k+1)+' de '+sl.length+': '+sl[k].querySelector('h2').textContent);b.onclick=()=>{show(k);restart()};dots.appendChild(b)});
+  sl.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.onclick=()=>{show(k);restart()};dots.appendChild(b)});
   function show(n){
     sl[i].classList.remove('on');
     i=(n+sl.length)%sl.length;
@@ -833,25 +1084,29 @@ document.querySelectorAll('.step').forEach(st=>{
   function restart(){clearInterval(timer);timer=setInterval(()=>show(i+1),6000)}
   box.querySelector('.sl-prev').onclick=()=>{show(i-1);restart()};
   box.querySelector('.sl-next').onclick=()=>{show(i+1);restart()};
-  show(0);restart();
+  window.dotLabels=()=>[...dots.children].forEach((b,k)=>b.setAttribute('aria-label',L(`${k+1} de ${sl.length}: `,`${k+1} of ${sl.length}: `)+tr(sl[k].querySelector('h2').textContent)));
+  dotLabels();show(0);restart();
 })();
 $('cards').innerHTML=projectos.map(p=>`<a class="card" href="#projecto-${p.id}">${p.novo?'<span class="new">Novo</span>':''}<div class="clip">${p.capa?`<img src="pecas/${p.capa}" alt="${esc(p.titulo)}" loading="lazy">`:`<div class="ph">${esc(p.titulo)}<small>Fotos em breve</small></div>`}</div><div class="lab"><span>${esc(p.titulo)}</span></div></a>`).join('');
 
 const itemHTML=d=>{
  const media=d.video?`<video src="${esc(d.video)}" controls preload="metadata"${d.foto?` poster="${esc(d.foto)}"`:''}></video>`
   :d.foto?`<img src="${esc(d.foto)}" alt="${esc(d.titulo)}" loading="lazy">${d.tipo==='video'&&d.link?'<span class="play" aria-hidden="true"></span>':''}`:'';
- const meta=[d.data?dataTxt(d.data):'',d.local||''].filter(Boolean).map(esc).join(' · ');
+ const meta=[d.data?dataTxt(d.data):'',tr(d.local||'')].filter(Boolean).map(esc).join(' · ');
  const acts=[d.link?`<a href="${esc(d.link)}" target="_blank" rel="noopener">${d.tipo==='video'?'Ver vídeo':'Saber mais'} ›</a>`:'',d.projecto&&projectos.some(p=>p.id===d.projecto)?`<a href="#projecto-${esc(d.projecto)}">Ver projecto ›</a>`:''].join('');
  return `<article class="item"><div class="media">${media}<span class="badge${d.futuro?' up':''}">${d.futuro?'Próximo evento':tipo1[d.tipo]||'Destaque'}</span></div><div class="body"><h3>${esc(d.titulo)}</h3>${meta?`<div class="meta">${meta}</div>`:''}${d.texto?`<p>${esc(d.texto)}</p>`:''}${acts?`<div class="acts">${acts}</div>`:''}</div></article>`;
 };
 const vazio=t=>`<div class="empty full">${t==='video'?'Ainda não há vídeos publicados.':t==='campanha'?'Ainda não há campanhas publicadas.':t==='accao'?'Ainda não há acções sociais publicadas.':'Ainda não há destaques.'} Os próximos aparecem aqui assim que forem publicados.</div>`;
+const drawHome=()=>{
 const fx=destaques.find(d=>d.destaque),pf=fx&&projectos.find(p=>p.id===fx.projecto);
-$('homeFeat').innerHTML=fx?`<article class="feat"><a class="fm" href="#projecto-${esc(fx.projecto)}" tabindex="-1" aria-hidden="true"><img src="${esc(fx.foto)}" alt="" loading="lazy"><span class="badge">Projecto em destaque</span></a><div class="fb"><span class="kick" style="color:var(--red);margin:0">${esc(tipo1[fx.tipo]||'Destaque')}${fx.periodo?' · '+esc(fx.periodo):''}</span><h3>${esc(fx.titulo)}</h3>${fx.local?`<div class="meta" style="color:var(--soft);font-size:15px">${esc(fx.local)}</div>`:''}<p>${esc(fx.texto)}</p>${pf&&pf.numeros?`<div class="nums">${pf.numeros[1].slice(0,4).map(([n,t])=>`<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`:''}<div><a class="btn" href="#projecto-${esc(fx.projecto)}">Ver o projecto</a></div></div></article>`:'';
+$('homeFeat').innerHTML=fx?`<article class="feat"><a class="fm" href="#projecto-${esc(fx.projecto)}" tabindex="-1" aria-hidden="true"><img src="${esc(fx.foto)}" alt="" loading="lazy"><span class="badge">Projecto em destaque</span></a><div class="fb"><span class="kick" style="color:var(--red);margin:0">${esc(tr(tipo1[fx.tipo]||'Destaque'))}${fx.periodo?' · '+esc(tr(fx.periodo)):''}</span><h3>${esc(fx.titulo)}</h3>${fx.local?`<div class="meta" style="color:var(--soft);font-size:15px">${esc(fx.local)}</div>`:''}<p>${esc(fx.texto)}</p>${pf&&pf.numeros?`<div class="nums">${pf.numeros[1].slice(0,4).map(([n,t])=>`<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`:''}<div><a class="btn" href="#projecto-${esc(fx.projecto)}">Ver o projecto</a></div></div></article>`:'';
 const resto=destaques.filter(d=>d!==fx);
 $('homeItems').innerHTML=resto.length?resto.slice(0,3).map(itemHTML).join(''):(fx?'':vazio(''));
+};
+drawHome();
 
 const prox=destaques.find(d=>d.futuro);
-if(prox){$('nextTxt').textContent=prox.titulo+' · '+dataTxt(prox.data)+(prox.local?' · '+prox.local:'');$('nextBar').hidden=false}
+const drawNext=()=>{if(prox){$('nextTxt').textContent=tr(prox.titulo)+' · '+dataTxt(prox.data)+(prox.local?' · '+tr(prox.local):'');$('nextBar').hidden=false}};drawNext();
 
 /* destaques com filtro */
 let filtro='todos';
@@ -867,20 +1122,20 @@ const drawProj=p=>{
  galeria=p.fotos.map(f=>'pecas/'+f);galTit=p.titulo;
  const nums=p.numeros?`<p class="nhead">${esc(p.numeros[0])}</p><div class="nums">${p.numeros[1].map(([n,t])=>`<div><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('')}</div>`:'';
  const gal=p.fotos.length>2||p.novo
-   ?(p.fotos.length?`<h2 class="gtitle">Fotografias</h2><div class="gal">${p.fotos.map((f,j)=>`<button type="button" data-g="${j}" aria-label="Ver foto ${j+1} de ${p.fotos.length}"><img src="pecas/${f}" alt="${esc(p.titulo)}, foto ${j+1}" loading="lazy"><span class="n">${j+1}/${p.fotos.length}</span></button>`).join('')}</div>`:'<p class="soon">As fotografias deste projecto aparecem aqui em breve.</p>')
+   ?(p.fotos.length?`<h2 class="gtitle">Fotografias</h2><div class="gal">${p.fotos.map((f,j)=>`<button type="button" data-g="${j}" aria-label="${L('Ver foto','View photo')} ${j+1} ${L('de','of')} ${p.fotos.length}"><img src="pecas/${f}" alt="${esc(tr(p.titulo))}, ${L('foto','photo')} ${j+1}" loading="lazy"><span class="n">${j+1}/${p.fotos.length}</span></button>`).join('')}</div>`:'<p class="soon">As fotografias deste projecto aparecem aqui em breve.</p>')
    :'';
- $('pImgs').innerHTML=gal?'':p.fotos.map((f,j)=>`<img src="pecas/${f}" alt="${esc(p.titulo)}, foto ${j+1}"${f==='vozes.jpg'?' class="tall"':''}>`).join('');
+ $('pImgs').innerHTML=gal?'':p.fotos.map((f,j)=>`<img src="pecas/${f}" alt="${esc(tr(p.titulo))}, ${L('foto','photo')} ${j+1}"${f==='vozes.jpg'?' class="tall"':''}>`).join('');
  $('pText').innerHTML=p.texto.map((t,j)=>`<p${j===0?' class="lead"':''}>${esc(t)}</p>`).join('')+nums+(p.video?`<h2 class="gtitle">Vídeo</h2><div class="pvideo"><video src="${p.video}" controls preload="metadata" poster="${p.poster||''}"></video></div>`:'')+gal;
  const rel=destaques.filter(d=>d.projecto===p.id);
  $('pFacts').innerHTML=`<dl>${p.ficha.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${rel.length?`<p style="margin:18px 0 0;font-size:15px">Este projecto está nos <a href="#destaques">destaques</a>.</p>`:''}<a class="btn" href="#doar">Apoiar a Luarte</a>`;
  $('pNav').innerHTML=`<a href="#projecto-${ant.id}"><small>‹ Projecto anterior</small><b>${esc(ant.titulo)}</b></a><a href="#projecto-${seg.id}"><small>Projecto seguinte ›</small><b>${esc(seg.titulo)}</b></a>`;
- document.title=p.titulo+' · Luarte';
+ document.title=tr(p.titulo)+' · Luarte';
 };
 
 /* visor de fotos */
 let galeria=[],galTit='',gi=0,galVolta=null;
 const lb=$('lb');
-const lbShow=k=>{gi=(k+galeria.length)%galeria.length;$('lbImg').src=galeria[gi];$('lbImg').alt=galTit+', foto '+(gi+1);$('lbC').textContent=galTit+' · '+(gi+1)+' de '+galeria.length};
+const lbShow=k=>{gi=(k+galeria.length)%galeria.length;$('lbImg').src=galeria[gi];$('lbImg').alt=tr(galTit)+', '+L('foto','photo')+' '+(gi+1);$('lbC').textContent=tr(galTit)+' · '+(gi+1)+' '+L('de','of')+' '+galeria.length};
 const lbOpen=k=>{galVolta=document.activeElement;lbShow(k);lb.classList.add('open');$('lbX').focus()};
 const lbClose=()=>{lb.classList.remove('open');if(galVolta)galVolta.focus()};
 $('pText').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)lbOpen(+b.dataset.g)});
@@ -897,7 +1152,7 @@ const route=()=>{
  const h=decodeURIComponent(location.hash.slice(1));
  if(lb.classList.contains('open'))lb.classList.remove('open');
  if(h.startsWith('projecto-')){const p=projectos.find(x=>'projecto-'+x.id===h);if(p){show('projecto');drawProj(p);scrollTo({top:0,behavior:'instant'});return}}
- if(h==='destaques'||h.startsWith('destaques-')){const k={'destaques-videos':'video','destaques-campanhas':'campanha','destaques-accoes':'accao'}[h];filtro=k||'todos';show('destaques');drawTabs();drawItems();document.title='Destaques · Luarte';scrollTo({top:0,behavior:'instant'});return}
+ if(h==='destaques'||h.startsWith('destaques-')){const k={'destaques-videos':'video','destaques-campanhas':'campanha','destaques-accoes':'accao'}[h];filtro=k||'todos';show('destaques');drawTabs();drawItems();document.title=L('Destaques','Highlights')+' · Luarte';scrollTo({top:0,behavior:'instant'});return}
  const was=vista;show('inicio');document.title='Luarte';
  const el=h&&document.getElementById(h);
  if(!el||h==='inicio'){scrollTo({top:0,behavior:'instant'});return}
@@ -916,14 +1171,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dr.classList.contai
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)route()});
 
 /* copiar */
-const copy=async(b,v)=>{const t=b.textContent;try{await navigator.clipboard.writeText(v);b.textContent='Copiado'}catch{b.textContent='Seleccione e copie'}setTimeout(()=>b.textContent=t,2000)};
+const copy=async(b,v)=>{const t=b.textContent;try{await navigator.clipboard.writeText(v);b.textContent=L('Copiado','Copied')}catch{b.textContent=L('Seleccione e copie','Select and copy')}setTimeout(()=>b.textContent=t,2000)};
 for(const b of document.querySelectorAll('.copy[data-v]'))b.addEventListener('click',()=>copy(b,b.dataset.v));
 
 /* apoiar: frequência, valores e pedido por email */
 (function(){
   const f=$('apForm');let freq='mensal',val=2500,msg='';
   const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
-  const btn=()=>{$('apBtn').textContent=val>0?`Apoiar com ${fmt(val)} MT${freq==='mensal'?' por mês':''}`:'Escolha um valor'};
+  const btn=()=>{$('apBtn').textContent=val>0?L(`Apoiar com ${fmt(val)} MT${freq==='mensal'?' por mês':''}`,`Give ${fmt(val)} MT${freq==='mensal'?' a month':''}`):L('Escolha um valor','Choose an amount')};
+  window.apBtn=btn;
   f.querySelectorAll('.freq button').forEach(b=>b.onclick=()=>{freq=b.dataset.f;f.querySelectorAll('.freq button').forEach(x=>x.setAttribute('aria-pressed',x===b));btn()});
   $('apAmts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;val=+b.dataset.v;$('apValor').value=fmt(val);$('apAmts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));btn()});
   $('apValor').addEventListener('input',e=>{const n=parseInt(e.target.value.replace(/\D/g,''),10)||0;val=n;$('apAmts').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.v===n));btn()});
@@ -938,7 +1194,7 @@ for(const b of document.querySelectorAll('.copy[data-v]'))b.addEventListener('cl
     const ded=$('apDed').checked&&$('apDedNome').value.trim();
     const t=$('apTel').value.trim();
     msg=`Olá Luarte,\n\nQuero apoiar a Luarte.\n\nValor: ${fmt(val)} MT (${freq==='mensal'?'mensal':'uma vez'})\nDestino: ${$('apDest').value}${ded?`\nEm nome de: ${ded}`:''}\n\nNome: ${n}\nEmail: ${m}${t?`\nTelefone: ${t}`:''}\n\nAguardo os dados para concluir o apoio.`;
-    $('apResumo').textContent=`${n}, o seu apoio de ${fmt(val)} MT${freq==='mensal'?' por mês':''} para "${$('apDest').value}" está pronto. Carregue em "Enviar por email" para o mandar à Luarte.`;
+    $('apResumo').textContent=L(`${n}, o seu apoio de ${fmt(val)} MT${freq==='mensal'?' por mês':''} para "${$('apDest').value}" está pronto. Carregue em "Enviar por email" para o mandar à Luarte.`,`${n}, your gift of ${fmt(val)} MT${freq==='mensal'?' a month':''} for "${tr($('apDest').value)}" is ready. Press "Send by email" to send it to Luarte.`);
     $('apMail').href='mailto:luart08@gmail.com?subject='+encodeURIComponent('Apoio à Luarte: '+fmt(val)+' MT'+(freq==='mensal'?' por mês':''))+'&body='+encodeURIComponent(msg);
     $('apOk').style.display='block';$('apOk').scrollIntoView({block:'nearest',behavior:'smooth'});
   });
@@ -946,18 +1202,31 @@ for(const b of document.querySelectorAll('.copy[data-v]'))b.addEventListener('cl
   btn();
 })();
 
-/* formulário */
-let txt='';
-$('form').addEventListener('submit',e=>{
- e.preventDefault();
- const n=$('fNome').value.trim(),m=$('fEmail').value.trim(),g=$('fMsg').value.trim();
- if(!n||!m||!g){(!n?$('fNome'):!m?$('fEmail'):$('fMsg')).focus();return}
- txt=`Nome: ${n}\nEmail: ${m}\n\n${g}`;
- $('outTxt').textContent=txt;
- $('outMail').href='mailto:luart08@gmail.com?subject='+encodeURIComponent('Contacto pelo site, '+n)+'&body='+encodeURIComponent(txt);
- $('out').style.display='block';
-});
-$('outCopy').addEventListener('click',e=>copy(e.currentTarget,txt));
+/* tradução PT / EN: troca os textos e os atributos pelo dicionário acima */
+const ATTRS=['alt','aria-label','title'];
+const swap=v=>{const k=v.trim();if(!k)return v;const t=lang==='en'?EN[k]:PT[k];return t?v.replace(k,t):v};
+const walk=root=>{
+  if(root.nodeType===3){const v=swap(root.nodeValue);if(v!==root.nodeValue)root.nodeValue=v;return}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE|CODE)$/.test(root.tagName))return;
+  for(const a of ATTRS){const v=root.getAttribute(a);if(v){const w=swap(v);if(w!==v)root.setAttribute(a,w)}}
+  if(root.dataset.en!==undefined){
+    if(root.dataset.pt===undefined)root.dataset.pt=root.innerHTML;
+    root.innerHTML=lang==='en'?root.dataset.en:root.dataset.pt;return}
+  for(const c of [...root.childNodes])walk(c);
+};
+new MutationObserver(ms=>{if(lang!=='en')return;for(const m of ms)for(const n of m.addedNodes)walk(n)}).observe(document.body,{childList:true,subtree:true});
+const setLang=l=>{
+  lang=l;try{localStorage.setItem('luarte-lang',l)}catch{}
+  document.documentElement.lang=l;
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  drawHome();drawNext();dotLabels();apBtn();
+  if(vista==='projecto'){const p=projectos.find(x=>'projecto-'+x.id===decodeURIComponent(location.hash.slice(1)));if(p)drawProj(p)}
+  if(vista==='destaques'){drawTabs();drawItems();document.title=L('Destaques','Highlights')+' · Luarte'}
+  walk(document.body);
+  const on=document.querySelector('.step.on')||document.querySelector('.step');if(on)painel(on);
+};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+if(lang==='en')setLang('en');
 }
 </script>
 </body>
