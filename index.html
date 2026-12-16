@@ -30,16 +30,16 @@ p{margin:0 0 20px}
 
 /* topo */
 header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 #e2e5ee}
-header .wrap{display:flex;align-items:center;gap:12px;height:92px}
+header .wrap{position:relative;display:flex;align-items:center;gap:12px;height:92px}
 .logo img{height:74px;width:auto;transition:transform .3s}
 .logo:hover img{transform:scale(1.04)}
 .sp{flex:1}
-.lang{display:inline-flex;border:2px solid var(--blue);border-radius:22px;padding:3px;margin-right:6px;flex:none}
-.lang button{min-width:40px;min-height:34px;padding:0 10px;border:0;border-radius:18px;background:transparent;color:#1d2130;font:600 14px Lato,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.lang{display:inline-flex;border:1.5px solid var(--blue);border-radius:16px;padding:2px;margin-right:6px;flex:none}
+.lang button{min-width:30px;min-height:24px;padding:0 7px;border:0;border-radius:12px;background:transparent;color:#1d2130;font:700 11px Lato,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
 .lang button[aria-pressed=true]{background:var(--blue);color:#fff}
 .lang button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
-.top{display:flex;gap:24px;margin-right:12px}
-.top a{color:#1d2130;text-decoration:none;font:500 16px Oswald,sans-serif;text-transform:uppercase;padding:8px 0;border-bottom:2px solid transparent}
+.top{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:22px}
+.top a{color:#1d2130;text-decoration:none;font:500 14px Oswald,sans-serif;letter-spacing:.03em;white-space:nowrap;text-transform:uppercase;padding:8px 0;border-bottom:2px solid transparent}
 .top a:hover,.top a:focus-visible,.top a.on{border-color:var(--red);outline:none}
 .give{display:inline-flex;align-items:center;gap:8px;height:92px;padding:0 24px;background:var(--red);color:#fff!important;text-decoration:none;font:500 17px Oswald,sans-serif;text-transform:uppercase}
 .give:hover{background:#c52820}
@@ -47,8 +47,8 @@ header .wrap{display:flex;align-items:center;gap:12px;height:92px}
 .burger{width:48px;height:48px;border:0;background:transparent;cursor:pointer;display:grid;place-content:center;gap:5px}
 .burger span{display:block;width:24px;height:2px;background:#1d2130}
 .burger:focus-visible,.give:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
-@media(max-width:960px){.top{display:none}}
-@media(max-width:480px){.lang button{min-width:34px;padding:0 6px;font-size:13px}.lang{margin-right:2px}header .wrap{height:76px;gap:6px}.give{height:76px}.logo img{height:58px}.give{padding:0 14px;font-size:15px}}
+@media(max-width:1100px){.top{display:none}}
+@media(max-width:480px){.lang button{min-width:28px;padding:0 5px}.lang{margin-right:2px}header .wrap{height:76px;gap:6px}.give{height:76px}.logo img{height:58px}.give{padding:0 14px;font-size:15px}}
 
 /* menu lateral */
 .drawer{position:fixed;inset:0;z-index:40;visibility:hidden}
@@ -309,11 +309,6 @@ details.more summary::-webkit-details-marker{display:none}
 .maplegal{margin:0;padding:14px clamp(16px,3vw,32px) 96px;text-align:center;font-size:13px;color:#b8c3e3}
 @media(max-width:600px){.mapbox{height:auto;overflow:visible}.mapbox img{height:300px}.pin{top:150px}.mapcard{position:static;transform:none;max-width:none;box-shadow:none}}
 .partners img{width:100%;max-width:1000px;margin:0 auto}
-.plogos{list-style:none;margin:28px auto 0;padding:24px 0 0;max-width:1000px;border-top:1px solid var(--line);display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:28px 64px}
-.plogos li{flex:none;transition:transform .3s}
-.plogos li:hover{transform:scale(1.06)}
-.plogos img{width:auto;max-width:200px;height:88px;object-fit:contain}
-@media(max-width:600px){.plogos{gap:20px 32px}.plogos img{height:64px;max-width:150px}}
 
 /* apoiar: foto à esquerda, formulário à direita */
 .apoio{background:var(--blue)}
@@ -575,12 +570,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
 <section class="partners" id="parceiros">
   <div class="wrap">
     <h2>Parceiros</h2>
-    <img src="pecas/parceiros.png" alt="Logótipos dos parceiros: Oikos, Fundação Calouste Gulbenkian, D4D, PNUD, ONU Mulheres, Klick, Oxfam, Teatro Avenida, União Europeia, Utopia e outros" loading="lazy">
-    <ul class="plogos">
-      <li><img src="pecas/parceiros/oim.png" alt="OIM, ONU Migração" loading="lazy"></li>
-      <li><img src="pecas/parceiros/cto-maputo.png" alt="CTO Maputo, Centro de Teatro do Oprimido" loading="lazy"></li>
-      <li><img src="pecas/parceiros/museu-mafalala.png" alt="Museu Mafalala" loading="lazy"></li>
-    </ul>
+    <img src="pecas/parceiros.png" alt="Logótipos dos parceiros: Oikos, Fundação Calouste Gulbenkian, D4D, PNUD, ONU Mulheres, Klick, Oxfam, Teatro Avenida, União Europeia, Utopia, OIM, CTO Maputo, Museu Mafalala e outros" loading="lazy">
   </div>
 </section>
 </main>
@@ -825,9 +815,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline
 "Conta Standard Bank": "Standard Bank account",
 "Copiar": "Copy",
 "Conta BCI": "BCI account",
-"OIM, ONU Migração": "IOM, UN Migration",
-"CTO Maputo, Centro de Teatro do Oprimido": "CTO Maputo, Theatre of the Oppressed Centre",
-"Logótipos dos parceiros: Oikos, Fundação Calouste Gulbenkian, D4D, PNUD, ONU Mulheres, Klick, Oxfam, Teatro Avenida, União Europeia, Utopia e outros": "Partner logos: Oikos, Calouste Gulbenkian Foundation, D4D, UNDP, UN Women, Klick, Oxfam, Teatro Avenida, European Union, Utopia and others",
+"Logótipos dos parceiros: Oikos, Fundação Calouste Gulbenkian, D4D, PNUD, ONU Mulheres, Klick, Oxfam, Teatro Avenida, União Europeia, Utopia, OIM, CTO Maputo, Museu Mafalala e outros": "Partner logos: Oikos, Calouste Gulbenkian Foundation, D4D, UNDP, UN Women, Klick, Oxfam, Teatro Avenida, European Union, Utopia, IOM, CTO Maputo, Museu Mafalala and others",
 "Início": "Home",
 "› Destaques": "› Highlights",
 "Vídeos, campanhas e acções sociais da Luarte. Os próximos eventos aparecem primeiro.": "Luarte's videos, campaigns and social actions. Upcoming events come first.",
@@ -984,7 +972,7 @@ const projectos=[
  {id:"oikos",novo:1,titulo:"Parceria Luarte e Oikos",capa:"projectos/oikos/01.jpg",fotos:["projectos/oikos/01.jpg","projectos/oikos/02.jpg","projectos/oikos/03.jpg","projectos/oikos/04.jpg","projectos/oikos/05.jpg","projectos/oikos/06.jpg","projectos/oikos/07.jpg","projectos/oikos/08.jpg","projectos/oikos/09.jpg","projectos/oikos/10.jpg","projectos/oikos/11.jpg"],
   ficha:[["Parceiro","Oikos"],["Projectos em comum","A Minha Casa e Pro Azul (lago Niassa)"],["Sessão pública","11 de Junho de 2025"],["Local","Camões, Centro Cultural Português, Maputo"]],
   texto:["A Oikos é parceira tradicional da Luarte. Juntas desenvolvem o projecto A Minha Casa, pelo acesso a uma habitação digna e segura, e o projecto Pro Azul, no lago Niassa.","A 11 de Junho de 2025, o Camões, Centro Cultural Português, em Maputo, recebeu uma sessão pública do projecto A Minha Casa, com apresentações, debate e a assinatura de documentos entre os parceiros."]},
- {id:"lago-niassa",novo:1,titulo:"Pro Azul, lago Niassa",capa:"projectos/vozes-em-cena/02.jpg",fotos:["projectos/vozes-em-cena/02.jpg","projectos/vozes-em-cena/01.jpg"],
+ {id:"lago-niassa",novo:1,titulo:"Pro Azul, lago Niassa",capa:"projectos/lago-niassa/capa.jpg",fotos:["projectos/vozes-em-cena/02.jpg","projectos/vozes-em-cena/01.jpg"],
   ficha:[["Parceiro","Oikos"],["Local","Lago Niassa"],["Tema","Gestão sustentável dos recursos do lago e meios de vida"]],
   texto:["O projecto Pro Azul promove iniciativas locais de gestão dos recursos aquáticos de águas interiores e de meios de vida sustentáveis no lago Niassa.","O objectivo é aumentar a capacidade de gestão sustentável dos recursos naturais do lago, promovendo e fortalecendo a co-gestão a nível local, levada a cabo pelos Conselhos Comunitários de Pesca (CCP)."]},
  {id:"vozes-em-cena",titulo:"Vozes em Cena",capa:"proj1.jpg",fotos:["proj1.jpg","vozes.jpg","projectos/vozes-em-cena/01.jpg","projectos/vozes-em-cena/02.jpg"],
